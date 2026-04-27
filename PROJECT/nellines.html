@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nel Lines – Regional Agribusiness Logistics</title>
+<link href="https://fonts.googleapis.com/ 2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Barlow', sans-serif;
+  background: #f5f5f0;
+  color: #111;
+  overflow-x: hidden;
+}
+:root {
+  --G1: #0d2e10; --G2: #1a5c20; --G3: #2e8b39; --G4: #50b858; --G5: #a8dba8;
+  --G6: #e6f4e6; --OFF: #f5f5f0; --WH: #ffffff; --INK: #111111; --MID: #444; --MUTED: #777;
+}
+.topbar {
+  background: var(--G1); color: rgba(255,255,255,.6);
+  font-family: 'Barlow Condensed', sans-serif; font-size: .8rem;
+  letter-spacing: .1em; text-transform: uppercase;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 7px 40px; flex-wrap: wrap; gap: 6px;
+}
+.topbar a { color: #50b858; text-decoration: none; }
+.topbar strong { color: #50b858; }
+nav {
+  position: sticky; top: 0; z-index: 200; background: var(--WH);
+  border-bottom: 1.5px solid #e0e0d8;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 68px;
+  box-shadow: 0 1px 0 rgba(0,0,0,.06);
+}
+.logo {
+  font-family: 'Oswald', sans-serif; font-size: 1.65rem; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--G1);
+  display: flex; align-items: center; gap: 10px;
+}
+.logo-dot { width: 10px; height: 10px; background: var(--G3); border-radius: 50%; display: inline-block; }
+.nav-links { display: flex; gap: 2px; list-style: none; }
+.nav-links a {
+  font-family: 'Barlow Condensed', sans-serif; font-size: .82rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--MID);
+  text-decoration: none; padding: 7px 13px; border-radius: 5px; transition: all .2s;
+}
+.nav-links a:hover { background: var(--G6); color: var(--G1); }
+.nav-cta { background: var(--G2) !important; color: #fff !important; border-radius: 5px !important; }
+.nav-cta:hover { background: var(--G1) !important; }
+.hero {
+  position: relative; min-height: 100vh; background: var(--G1);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.hero-img-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=1800&q=75') center/cover no-repeat;
+  opacity: .30; filter: grayscale(.0);
+}
+.hero-lines { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-lines span { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(255,255,255,.05); }
+.hero-lines span:nth-child(1){left:16.66%} .hero-lines span:nth-child(2){left:33.33%}
+.hero-lines span:nth-child(3){left:50%} .hero-lines span:nth-child(4){left:66.66%}
+.hero-lines span:nth-child(5){left:83.33%}
+.hero-top {
+  position: relative; z-index: 2; padding: 80px 60px 0;
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+}
+.hero-eyebrow {
+  font-family: 'Barlow Condensed', sans-serif; font-size: .78rem; font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase; color: #50b858; margin-bottom: 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before { content:''; display:block; width:28px; height:1px; background:#50b858; }
+.hero-headline {
+  font-family: 'Oswald', sans-serif; font-weight: 700;
+  font-size: clamp(4rem,8vw,8.5rem); line-height: .92;
+  letter-spacing: -.01em; text-transform: uppercase; color: #ffffff; max-width: 900px; margin-bottom: 0px;
+}
+.hero-headline em {
+  display: block; font-size: 55px; font-family: 'Georgia', serif;
+  color: #c8ff00; font-style: normal; margin-top: 1px;
+}
+.hero-headline .outline {
+  display: block; font-size: 50px; color: transparent;
+  -webkit-text-stroke: 2px rgba(208, 255, 0, 0.788);
+  margin: 2px 0; margin-bottom: 1px;
+}
+.hero-sub { font-size: 1.05rem; font-weight: 300; line-height: 1.5; color: rgb(255,255,255); max-width: 520px; margin: 5px 0 20px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-fill {
+  font-family: 'Barlow Condensed', sans-serif; font-size: .85rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; background: var(--G3); color: #fff;
+  padding: 13px 28px; border-radius: 4px; text-decoration: none; transition: all .2s; display: inline-block;
+}
+.btn-fill:hover { background: var(--G4); transform: translateY(-1px); }
+.btn-ghost {
+  font-family: 'Barlow Condensed', sans-serif; font-size: .85rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; border: 1.5px solid rgba(255,255,255,.3);
+  color: rgba(255,255,255,.75); padding: 13px 28px; border-radius: 4px; text-decoration: none; transition: all .2s; display: inline-block;
+}
+.btn-ghost:hover { border-color: #50b858; color: #50b858; }
+.hero-stats { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid rgba(255,255,255,.08); margin-top: 60px; }
+.hstat { padding: 28px 36px; border-right: 1px solid rgba(255,255,255,.07); }
+.hstat:last-child { border-right: none; }
+.hstat-num { font-family: 'Oswald', sans-serif; font-size: 3.2rem; font-weight: 700; color: #fff; line-height: 1; }
+.hstat-num span { color: #50b858; }
+.hstat-label { font-family: 'Barlow Condensed', sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.38); margin-top: 5px; }
+.trust-label { font-family: 'Barlow Condensed', sans-serif; font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.28); margin-bottom: 10px; }
+.trust-pill { font-family: 'Barlow Condensed', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.65); padding: 4px 12px; border-radius: 3px; }
+.marquee-strip { background: var(--G1); overflow: hidden; padding: 16px 0; border-top: 1px solid rgba(255,255,255,.06); }
+.marquee-track { display: flex; gap: 48px; animation: marquee 28s linear infinite; white-space: nowrap; }
+.marquee-item { font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.45); flex-shrink: 0; }
+.marquee-item b { color: #50b858; margin-right: 8px; }
+@keyframes marquee { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+.sec-tag { font-family: 'Barlow Condensed', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--G3); display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.sec-tag::before { content:''; display:block; width:22px; height:1.5px; background:var(--G3); }
+.sec-h { font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -.01em; line-height: .96; color: var(--INK); }
+.about { background: var(--WH); padding: 120px 0; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
+.about-img-wrap { position: relative; }
+.about-img-main { width: 100%; height: 480px; object-fit: cover; border-radius: 3px; display: block; }
+.about-img-badge { position: absolute; top: 24px; left: -24px; background: var(--G1); color: #fff; padding: 18px 22px; border-radius: 3px; text-align: center; box-shadow: 0 12px 32px rgba(0,0,0,.25); }
+.badge-num { font-family: 'Oswald', sans-serif; font-size: 2.6rem; font-weight: 700; line-height: 1; color: #50b858; }
+.badge-txt { font-family: 'Barlow Condensed', sans-serif; font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-top: 4px; }
+.about-img-float { position: absolute; bottom: -28px; right: -24px; width: 175px; height: 135px; object-fit: cover; border-radius: 3px; border: 5px solid var(--WH); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+.about-lead { font-size: 1.05rem; font-weight: 300; line-height: 1.75; color: var(--MID); margin-bottom: 36px; }
+.vals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.val { padding: 18px 20px; background: var(--OFF); border-left: 3px solid var(--G3); border-radius: 3px; transition: transform .2s, box-shadow .2s; }
+.val:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(46,139,57,.12); }
+.val-n { font-family: 'Barlow Condensed', sans-serif; font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; color: var(--G3); margin-bottom: 5px; font-weight:700; }
+.val-t { font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--G1); margin-bottom: 4px; }
+.val-d { font-size: .8rem; color: var(--MUTED); line-height: 1.55; }
+.services { padding: 120px 0; background: var(--OFF); }
+.services-head { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; margin-bottom: 64px; }
+.services-head p { font-size: 1rem; font-weight: 300; line-height: 1.75; color: var(--MID); }
+.svcs { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+.svc { background: var(--WH); padding: 36px 32px; position: relative; overflow: hidden; transition: all .25s; cursor: default; }
+.svc::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; background:var(--G3); transform:scaleX(0); transform-origin:left; transition:transform .3s; }
+.svc:hover { background: var(--G1); }
+.svc:hover .svc-ico { background: rgba(80,184,88,.15); }
+.svc:hover .svc-n,.svc:hover .svc-d { color: rgba(255,255,255,.75); }
+.svc:hover .svc-t { color: #fff; }
+.svc:hover::after { transform: scaleX(1); }
+.svc-ico { width:48px; height:48px; background:var(--G6); border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:1.35rem; margin-bottom:22px; transition:background .25s; }
+.svc-n { font-family:'Barlow Condensed',sans-serif; font-size:.65rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--G3); margin-bottom:8px; transition:color .25s; }
+.svc-t { font-family:'Oswald',sans-serif; font-size:1.25rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--INK); margin-bottom:10px; transition:color .25s; }
+.svc-d { font-size:.86rem; font-weight:300; line-height:1.65; color:var(--MID); transition:color .25s; }
+.process { padding: 100px 0; background: var(--G1); }
+.process .sec-tag { color: #50b858; }
+.process .sec-tag::before { background: #50b858; }
+.process .sec-h { color: #fff; margin-bottom: 60px; }
+.steps { display: grid; grid-template-columns: repeat(5,1fr); gap: 0; }
+.step { padding: 32px 24px; border-right: 1px solid rgba(255,255,255,.07); }
+.step:last-child { border-right: none; }
+.step-num { font-family:'Oswald',sans-serif; font-size:3rem; font-weight:700; color:rgba(255,255,255,.06); line-height:1; margin-bottom:16px; transition:color .25s; }
+.step:hover .step-num { color: #50b858; }
+.step-ico { font-size:1.5rem; margin-bottom:14px; }
+.step-t { font-family:'Oswald',sans-serif; font-size:1rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:rgba(255,255,255,.85); margin-bottom:8px; }
+.step-d { font-size:.78rem; font-weight:300; line-height:1.6; color:rgba(255,255,255,.4); }
+.impact-inner { display:grid; grid-template-columns:repeat(4,1fr); }
+.imp { padding:60px 40px; border-right:1px solid #e0e0d8; text-align:center; background:var(--OFF); }
+.imp:last-child { border-right:none; }
+.imp-n { font-family:'Oswald',sans-serif; font-size:3.5rem; font-weight:700; line-height:1; color:var(--G2); }
+.imp-n span { color:#50b858; }
+.imp-l { font-family:'Barlow Condensed',sans-serif; font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--MUTED); margin-top:8px; }
+.ops { padding: 120px 0; background: var(--WH); }
+.ops-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+.ops-lead { font-size:1rem; font-weight:300; line-height:1.75; color:var(--MID); margin-bottom:32px; }
+.infra-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:32px; }
+.infra { display:flex; align-items:center; gap:10px; padding:12px 14px; background:var(--OFF); border-radius:3px; font-family:'Barlow Condensed',sans-serif; font-size:.82rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--G1); }
+table.routes { width:100%; border-collapse:collapse; font-size:.84rem; }
+table.routes th { background:var(--G1); color:#fff; padding:9px 16px; text-align:left; font-family:'Barlow Condensed',sans-serif; font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; }
+table.routes td { padding:9px 16px; border-bottom:1px solid #eee; color:var(--MID); }
+table.routes tr:hover td { background:var(--G6); }
+table.routes td:first-child { font-weight:600; color:var(--G1); }
+.ops-img { width:100%; height:420px; object-fit:cover; border-radius:3px; }
+.ops-img2 { width:100%; height:180px; object-fit:cover; border-radius:3px; margin-top:10px; }
+.markets { padding:120px 0; background:var(--G1); }
+.markets .sec-tag { color:#50b858; }
+.markets .sec-tag::before { background:#50b858; }
+.markets-head { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:end; margin-bottom:60px; }
+.markets-head .sec-h { color:#fff; }
+.markets-head p { font-size:1rem; font-weight:300; line-height:1.75; color:rgba(255,255,255,.45); }
+.markets-body { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+.mkt { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.07); padding:32px 28px; transition:all .25s; }
+.mkt:hover { background:rgba(255,255,255,.07); border-color:rgba(80,184,88,.3); }
+.mkt-tag { font-family:'Barlow Condensed',sans-serif; font-size:.65rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:#50b858; margin-bottom:10px; }
+.mkt h3 { font-family:'Oswald',sans-serif; font-size:1.4rem; font-weight:600; text-transform:uppercase; color:#fff; margin-bottom:10px; }
+.mkt p { font-size:.86rem; font-weight:300; line-height:1.65; color:rgba(255,255,255,.5); }
+.commodities { margin-top:40px; display:flex; flex-wrap:wrap; gap:10px; }
+.comm { background:rgba(80,184,88,.1); border:1px solid rgba(80,184,88,.22); color:#50b858; font-family:'Barlow Condensed',sans-serif; font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:6px 14px; border-radius:3px; }
+.subs { padding:120px 0 0 0; background:var(--WH); }
+.subs-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; margin-top:48px; }
+.sub { padding:26px 24px; background:var(--OFF); border-bottom:2px solid transparent; transition:all .22s; }
+.sub:hover { background:var(--WH); border-bottom-color:var(--G3); box-shadow:0 4px 18px rgba(46,139,57,.1); }
+.sub-ctry { font-family:'Barlow Condensed',sans-serif; font-size:.62rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--G3); background:var(--G6); padding:2px 8px; border-radius:2px; display:inline-block; margin-bottom:10px; }
+.sub h4 { font-family:'Oswald',sans-serif; font-size:.98rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--G1); margin-bottom:4px; }
+.sub p { font-size:.78rem; font-weight:300; color:var(--MUTED); }
+
+/* STRUCTURE TABLE SECTION */
+.structure { padding: 80px 0 120px 0; background: var(--WH); }
+.structure-table-wrap { background: var(--OFF); border-radius: 3px; overflow: hidden; border: 1px solid #e0e0d8; margin-top: 48px; }
+.structure-table-wrap table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.structure-table-wrap thead tr { background: var(--G1); }
+.structure-table-wrap th { padding: 14px 20px; text-align: left; font-family: 'Barlow Condensed', sans-serif; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #fff; }
+.structure-table-wrap td { padding: 13px 20px; border-bottom: 1px solid #eee; color: var(--MID); }
+.structure-table-wrap tr:last-child td { border-bottom: none; }
+.structure-table-wrap tbody tr:nth-child(even) td { background: #fafafa; }
+.structure-table-wrap tbody tr:hover td { background: var(--G6); }
+.structure-table-wrap td:first-child { font-weight: 600; color: var(--G1); }
+.ctry-badge { display: inline-block; font-family: 'Barlow Condensed', sans-serif; font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 2px; }
+.ctry-ke { background: #fff3e0; color: #7a4500; }
+.ctry-ug { background: var(--G6); color: #0d5c14; }
+.ctry-tz { background: #e6f0ff; color: #0d2e80; }
+
+.partners { padding:120px 0; background:var(--OFF); }
+.partners-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.partners-lead { font-size:1rem; font-weight:300; line-height:1.75; color:var(--MID); margin-bottom:36px; }
+.partner-boxes { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.pb { background:var(--WH); border:1px solid #e0e0d8; border-radius:3px; padding:18px 12px; text-align:center; font-family:'Oswald',sans-serif; font-size:.9rem; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--G1); min-height:60px; display:flex; align-items:center; justify-content:center; transition:all .2s; }
+.pb:hover { border-color:var(--G3); color:var(--G3); transform:translateY(-2px); box-shadow:0 6px 16px rgba(46,139,57,.1); }
+.quote-wrap { background:var(--G1); border-radius:3px; padding:42px 40px; position:relative; overflow:hidden; }
+.quote-wrap::before { content:'"'; position:absolute; top:-30px; left:20px; font-family:'Oswald',sans-serif; font-size:12rem; font-weight:700; line-height:1; color:rgba(80,184,88,.08); pointer-events:none; }
+.q-text { font-family:'Barlow',sans-serif; font-size:1.1rem; font-style:italic; font-weight:300; line-height:1.75; color:rgba(255,255,255,.82); margin-bottom:18px; position:relative; }
+.q-src { font-family:'Barlow Condensed',sans-serif; font-size:.68rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:#50b858; }
+.partner-cta { margin-top:20px; background:var(--WH); border-radius:3px; padding:22px 24px; border:1px solid #e0e0d8; }
+.partner-cta p { font-size:.88rem; font-weight:300; color:var(--MID); margin-bottom:14px; }
+
+/* SDG — white background */
+.sdg { padding: 80px 0; background: var(--WH); border-top: 1px solid #e0e0d8; border-bottom: 1px solid #e0e0d8; }
+.sdg-inner { display:flex; gap:60px; align-items:center; flex-wrap:wrap; justify-content:center; }
+.sdg-text { max-width:380px; }
+.sdg-text h3 { font-family:'Oswald',sans-serif; font-size:2rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; color:var(--G1); margin-bottom:10px; }
+.sdg-text p { font-size:.9rem; font-weight:300; line-height:1.75; color:var(--MID); }
+.sdg-pills { display:flex; gap:10px; flex-wrap:wrap; }
+.sdg-pill { background:var(--OFF); border:1px solid #dde8dd; border-radius:3px; padding:14px 18px; text-align:center; min-width:80px; }
+.sdg-pill .n { font-family:'Oswald',sans-serif; font-size:1.6rem; font-weight:700; color:#50b858; line-height:1; }
+.sdg-pill .l { font-family:'Barlow Condensed',sans-serif; font-size:.58rem; letter-spacing:.1em; text-transform:uppercase; color:var(--MUTED); margin-top:4px; }
+
+.contact { padding:120px 0; background:var(--WH); }
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; }
+.ci { display:flex; gap:14px; margin-bottom:22px; align-items:flex-start; }
+.ci-ico { width:42px; height:42px; min-width:42px; background:var(--G6); border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; }
+.ci h5 { font-family:'Barlow Condensed',sans-serif; font-size:.65rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--MUTED); margin-bottom:3px; }
+.ci p,.ci a { font-size:.9rem; color:var(--INK); text-decoration:none; }
+.ci a:hover { color:var(--G2); }
+.cf { background:var(--OFF); border-radius:3px; padding:38px 36px; }
+.cf h3 { font-family:'Oswald',sans-serif; font-size:1.5rem; font-weight:600; text-transform:uppercase; color:var(--G1); margin-bottom:24px; }
+.fr { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.fg { margin-bottom:16px; }
+.fg label { display:block; font-family:'Barlow Condensed',sans-serif; font-size:.65rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--MUTED); margin-bottom:6px; }
+.fg input,.fg textarea,.fg select { width:100%; padding:10px 14px; border:1.5px solid #ddd; border-radius:3px; font-family:'Barlow',sans-serif; font-size:.88rem; color:var(--INK); background:#fff; outline:none; transition:border-color .2s; }
+.fg input:focus,.fg textarea:focus,.fg select:focus { border-color:var(--G3); }
+.fg textarea { height:96px; resize:vertical; }
+.fsub { width:100%; background:var(--G2); color:#fff; border:none; border-radius:3px; padding:13px; font-family:'Barlow Condensed',sans-serif; font-size:.82rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:background .2s; }
+.fsub:hover { background:var(--G1); }
+.nl { padding:60px 0; background:var(--G6); text-align:center; }
+.nl h3 { font-family:'Oswald',sans-serif; font-size:2rem; font-weight:700; text-transform:uppercase; color:var(--G1); margin-bottom:6px; }
+.nl p { font-size:.9rem; color:var(--MUTED); margin-bottom:22px; }
+.nl-form { display:flex; gap:10px; max-width:440px; margin:0 auto; }
+.nl-form input { flex:1; padding:11px 16px; border:1.5px solid #c8dec8; border-radius:3px; font-family:'Barlow',sans-serif; font-size:.9rem; outline:none; background:#fff; }
+.nl-form input:focus { border-color:var(--G3); }
+.nl-form button { background:var(--G2); color:#fff; border:none; border-radius:3px; padding:11px 22px; font-family:'Barlow Condensed',sans-serif; font-size:.8rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; transition:background .2s; white-space:nowrap; }
+.nl-form button:hover { background:var(--G1); }
+footer { background:var(--G1); color:rgba(255,255,255,.55); padding:60px 0 28px; }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:48px; }
+.fl { font-family:'Oswald',sans-serif; font-size:1.5rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#fff; margin-bottom:10px; }
+.ft { font-size:.82rem; font-weight:300; line-height:1.65; margin-bottom:16px; }
+.fc-tag { font-family:'Barlow Condensed',sans-serif; font-size:.65rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#50b858; margin-bottom:14px; }
+.fc-links { list-style:none; }
+.fc-links li { margin-bottom:7px; }
+.fc-links a { color:rgba(255,255,255,.5); text-decoration:none; font-size:.82rem; font-weight:300; transition:color .2s; }
+.fc-links a:hover { color:#50b858; }
+.fb { border-top:1px solid rgba(255,255,255,.08); padding-top:22px; display:flex; justify-content:space-between; align-items:center; font-size:.75rem; flex-wrap:wrap; gap:10px; }
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .65s ease,transform .65s ease; }
+.reveal.in { opacity:1; transform:translateY(0); }
+
+/* TRACK SECTION */
+.track {
+  position: relative; padding: 130px 0; background: linear-gradient(180deg, #f5f5f0 0%, #eef6ee 100%); overflow: hidden;
+}
+.track::before {
+  content: ""; position: absolute; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(80,184,88,0.15), transparent 70%);
+  top: -200px; right: -150px; animation: floatGlow 10s ease-in-out infinite alternate; pointer-events: none;
+}
+@keyframes floatGlow { 0%{transform:translateY(0px) scale(1)} 100%{transform:translateY(40px) scale(1.1)} }
+.track-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; position:relative; z-index:2; }
+.track-box { position:relative; padding:38px 36px; border-radius:6px; background:rgba(255,255,255,0.75); backdrop-filter:blur(8px); border:1px solid rgba(0,0,0,0.05); overflow:hidden; transition:all .35s ease; }
+.track-box::after { content:""; position:absolute; left:0; bottom:0; height:3px; width:100%; background:linear-gradient(90deg,var(--G3),var(--G4)); transform:scaleX(0); transform-origin:left; transition:transform .4s ease; }
+.track-box:hover { transform:translateY(-8px) scale(1.01); box-shadow:0 18px 40px rgba(0,0,0,.08); background:#fff; }
+.track-box:hover::after { transform:scaleX(1); }
+.track-box h3 { font-family:'Oswald',sans-serif; font-size:1.25rem; letter-spacing:.05em; text-transform:uppercase; color:var(--G1); margin-bottom:16px; position:relative; }
+.track-box h3::before { content:""; display:block; width:32px; height:2px; background:var(--G3); margin-bottom:10px; }
+.track-box ul { list-style:none; padding-left:0; }
+.track-box li { position:relative; padding-left:20px; margin-bottom:10px; font-size:.92rem; color:var(--MID); }
+.track-box li::before { content:"▸"; position:absolute; left:0; color:var(--G3); font-weight:bold; }
+.track-box p { font-size:.95rem; line-height:1.75; color:var(--MID); }
+.track-box:nth-child(2) { background:linear-gradient(135deg,rgba(13,46,16,0.95),rgba(26,92,32,0.95)); color:#fff; border:none; }
+.track-box:nth-child(2) h3,.track-box:nth-child(2) p { color:rgba(255,255,255,.85); }
+.track-box:nth-child(2) h3::before { background:#50b858; }
+
+@media(max-width:960px){
+  .about-grid,.ops-grid,.markets-head,.services-head,.contact-grid,.partners-grid,.footer-grid,.markets-body{grid-template-columns:1fr;gap:40px}
+  .hero-stats{grid-template-columns:1fr 1fr} .hero-top{padding:60px 30px 0} .wrap{padding:0 30px}
+  nav{padding:0 20px} .nav-links{display:none} .svcs,.subs-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr} .impact-inner{grid-template-columns:1fr 1fr} .topbar{padding:7px 20px}
+  .track-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .svcs,.subs-grid,.fr,.vals,.infra-row,.partner-boxes{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr} .hero-stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span><strong>UGANDA · KENYA · TANZANIA · RWANDA · SOUTH SUDAN · DRC</strong> &nbsp;|&nbsp; Regional Agribusiness Logistics Since 2008</span>
+  <span><a href="mailto:nel.lines08@gmail.com">nel.lines08@gmail.com</a> &nbsp;|&nbsp; <a href="tel:+255755555989">+255 755 555 989</a></span>
+</div>
+
+<nav>
+  <div class="logo"><span class="logo-dot"></span>Nel Lines</div>
+  <ul class="nav-links">
+    <li><a href="#about">About us</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#ops">Operations</a></li>
+    <li><a href="#markets">Markets</a></li>
+    <li><a href="#partners">Partners</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">Partner With Us</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-img-bg"></div>
+  <div class="hero-lines"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="hero-top">
+    <div class="hero-eyebrow">East &amp; Central Africa · Since 2008</div>
+    <h1 class="hero-headline">
+       <span>NEL LINES</span>
+      <em>REGIONAL AGRIBUSINESS,</em>
+      <span class="outline">LOGISTICS&amp; COMMODITY HANDLING</span>
+    </h1>
+    <p class="hero-sub">Connecting smallholder farmers to humanitarian agencies, governments, and institutional buyers across six nations. Reliable. Compliant. Proven.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-fill">Explore Our Services</a>
+      <a href="https://wa.me/256756947377" class="btn-ghost" target="_blank">Chat With Us →</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat">
+      <div class="hstat-num"><span class="count" data-target="16">0</span><span>+</span></div>
+      <div class="hstat-label">Years Operating</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num"><span class="count" data-target="6">0</span></div>
+      <div class="hstat-label">Countries Active</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num"><span class="count" data-target="9">0</span></div>
+      <div class="hstat-label">Subsidiaries</div>
+    </div>
+    <div class="hstat">
+      <div class="trust-label">Trusted By</div>
+      <div style="display:flex;flex-wrap:wrap;gap:7px">
+        <span class="trust-pill">WFP</span><span class="trust-pill">UNHCR</span>
+        <span class="trust-pill">Uganda OPM</span><span class="trust-pill">Kenya NCPB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item"><b>✦</b> Commodity Logistics</span>
+    <span class="marquee-item"><b>✦</b> Uganda · Kenya · Tanzania</span>
+    <span class="marquee-item"><b>✦</b> WFP &amp; UNHCR Partner</span>
+    <span class="marquee-item"><b>✦</b> Cross-Border Transport</span>
+    <span class="marquee-item"><b>✦</b> Licensed Warehousing</span>
+    <span class="marquee-item"><b>✦</b> Rural Aggregation</span>
+    <span class="marquee-item"><b>✦</b> Digital Tracking</span>
+    <span class="marquee-item"><b>✦</b> Commodity Logistics</span>
+    <span class="marquee-item"><b>✦</b> Uganda · Kenya · Tanzania</span>
+    <span class="marquee-item"><b>✦</b> WFP &amp; UNHCR Partner</span>
+    <span class="marquee-item"><b>✦</b> Cross-Border Transport</span>
+    <span class="marquee-item"><b>✦</b> Licensed Warehousing</span>
+    <span class="marquee-item"><b>✦</b> Rural Aggregation</span>
+    <span class="marquee-item"><b>✦</b> Digital Tracking</span>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img src="images/1.jpg" alt="Nel Lines warehouse" class="about-img-main"/>
+        <div class="about-img-badge"><div class="badge-num">16</div><div class="badge-txt">Years<br/>Operating</div></div>
+        <img src="images/4.jpg" alt="Grain handling" class="about-img-float"/>
+      </div>
+      <div class="reveal">
+        <div class="sec-tag">About Nel Lines</div>
+        <h2 class="sec-h" style="font-size:clamp(2.4rem,3.5vw,3.8rem);margin-bottom:20px">Built for Africa's Most Complex Corridors</h2>
+        <p class="about-lead">Nel Lines was established in 2008. For over 16 years, we have delivered food commodities and logistics solutions to public, private, and humanitarian sectors across Uganda, Kenya, Tanzania, Rwanda, South Sudan, and the DRC.
+We operate where infrastructure is weak and markets are fragmented. Our expertise in navigating rural terrain, cross border regulations, and climate challenges enables us to reliably supply refugee camps, food insecure communities, and institutional buyers.</p>
+        <div class="sec-tag" style="margin-top:32px;margin-bottom:14px">Our Foundation &middot; Core Values</div>
+        <div class="vals">
+          <div class="val"><div class="val-n">01 / Core Value</div><div class="val-t">Reliability</div><div class="val-d">Delivering on time, every time, in all terrains. No excuses.</div></div>
+          <div class="val"><div class="val-n">02 / Core Value</div><div class="val-t">Efficiency</div><div class="val-d">Applying logistics and digital tools to reduce waste and cost.</div></div>
+          <div class="val"><div class="val-n">03 / Core Value</div><div class="val-t">Farmer-Centered</div><div class="val-d">Prioritising rural smallholders as the backbone of food systems.</div></div>
+          <div class="val"><div class="val-n">04 / Core Value</div><div class="val-t">Transparency</div><div class="val-d">Upholding honesty and accountability in all contracts and partnerships.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR STRUCTURE TABLE SECTION -->
+<section class="structure">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-tag">Group Structure</div>
+      <h2 class="sec-h" style="font-size:clamp(2.4rem,3.5vw,4rem);margin-bottom:14px">Our Structure</h2>
+      <p style="font-size:1rem;font-weight:300;line-height:1.75;color:var(--MID);max-width:620px">Nel Lines is a holding company with eight specialised subsidiaries operating across East and Central Africa.</p>
+    </div>
+    <div class="structure-table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Subsidiary</th>
+            <th>Location</th>
+            <th>Focus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Nel Lines Logistics Ltd</td><td><span class="ctry-badge ctry-ke">Kenya</span></td><td>Cross-border transport</td></tr>
+          <tr><td>Nel Lines Agro Seeds Ltd</td><td><span class="ctry-badge ctry-ug">Uganda</span></td><td>Seed supply</td></tr>
+          <tr><td>Bestagro Seeds Ltd</td><td><span class="ctry-badge ctry-tz">Tanzania</span></td><td>Seed distribution</td></tr>
+          <tr><td>Grow More Food Ltd</td><td><span class="ctry-badge ctry-tz">Tanzania</span></td><td>Agricultural production</td></tr>
+          <tr><td>Busy Bees Ltd</td><td><span class="ctry-badge ctry-tz">Tanzania</span></td><td>Apiary &amp; agriculture</td></tr>
+          <tr><td>Nel Lines Farm Consults Ltd</td><td><span class="ctry-badge ctry-ug">Uganda</span></td><td>Advisory &amp; extension</td></tr>
+          <tr><td>Nel Lines Microfinance Ltd</td><td><span class="ctry-badge ctry-ug">Uganda</span></td><td>Farmer financing</td></tr>
+          <tr><td>Kingdom Food Ltd</td><td><span class="ctry-badge ctry-tz">Tanzania</span></td><td>Food processing</td></tr>
+          <tr><td>Bayne Corporation Tanzania Ltd</td><td><span class="ctry-badge ctry-tz">Tanzania</span></td><td>Regional investments</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="track">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-tag">Performance &amp; Purpose</div>
+      <h2 class="sec-h" style="font-size:clamp(2.4rem,3.5vw,4rem);margin-bottom:50px">Proven Capability. Clear Direction.</h2>
+    </div>
+    <div class="track-grid">
+      <div class="track-box reveal">
+        <h3>Our Track Record</h3>
+        <ul>
+          <li>Active contracts with WFP and UNHCR</li>
+          <li>Licensed warehouses in multiple countries</li>
+          <li>Digital cargo tracking across all routes</li>
+          <li>Established rural aggregation networks</li>
+        </ul>
+      </div>
+      <div class="track-box reveal">
+        <h3>Our Commitment to the SDGs</h3>
+        <p>Nel Lines aligns its operations with the UN Sustainable Development Goals. Every load we move supports SDG 2 (Zero Hunger). Every local hire advances SDG 8 (Decent Work). Our digital tracking and efficient routing contribute to SDG 9 (Innovation) and SDG 13 (Climate Action). We partner with UN agencies and governments to build resilient food systems (SDG 17).</p>
+      </div>
+      <div class="track-box reveal">
+        <h3>Our Vision</h3>
+        <p>To contribute to East Africa's food security by delivering reliable post-harvest and logistics solutions that connect smallholder farmers to stable, high-value markets.</p>
+      </div>
+      <div class="track-box reveal">
+        <h3>Our Mission</h3>
+        <p>To become the region's leading logistics partner for humanitarian and institutional food supply chains.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="services-head reveal">
+      <div>
+        <div class="sec-tag">What We Do</div>
+        <h2 class="sec-h" style="font-size:clamp(2.8rem,4vw,4.8rem)">End-to-End Supply Chain Solutions</h2>
+      </div>
+      <div style="padding-bottom:6px"><p>From rural aggregation to final delivery — we handle every link in the chain, across borders, regulations, and terrain types.</p></div>
+    </div>
+    <div class="svcs">
+      <div class="svc reveal"><div class="svc-ico">🚚</div><div class="svc-n">01 / Service</div><h3 class="svc-t">Logistics &amp; Transport</h3><p class="svc-d">Full and less-than-truckload shipping across six countries. Customs clearance, route optimisation, real-time tracking via Afritrack.</p></div>
+      <div class="svc reveal"><div class="svc-ico">🏭</div><div class="svc-n">02 / Service</div><h3 class="svc-t">Warehousing &amp; Storage</h3><p class="svc-d">Licensed warehouses for buffer storage, commodity consolidation, and humanitarian stockpiling. Temperature-controlled options available.</p></div>
+      <div class="svc reveal"><div class="svc-ico">🌽</div><div class="svc-n">03 / Service</div><h3 class="svc-t">Commodity Handling</h3><p class="svc-d">Cleaning, grading, and quality assurance for maize, white sorghum, and pulses — meeting WFP and UNHCR food safety standards.</p></div>
+      <div class="svc reveal"><div class="svc-ico">🌾</div><div class="svc-n">04 / Service</div><h3 class="svc-t">Rural Aggregation</h3><p class="svc-d">Collection points that aggregate smallholder grain into commercial volumes, reducing fragmentation and improving market access.</p></div>
+      <div class="svc reveal"><div class="svc-ico">📦</div><div class="svc-n">05 / Service</div><h3 class="svc-t">Procurement &amp; Supply</h3><p class="svc-d">Supply of food-grade grains directly to institutional buyers under pre-existing offtake agreements with full traceability.</p></div>
+      <div class="svc reveal"><div class="svc-ico">📡</div><div class="svc-n">06 / Service</div><h3 class="svc-t">Digital Cargo Tracking</h3><p class="svc-d">Real-time location, temperature, and security alerts via integrated Afritrack monitoring across all active routes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-tag">Our Process</div>
+      <h2 class="sec-h" style="font-size:clamp(2.4rem,3.5vw,4rem)">How We Work</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">01</div><div class="step-ico">🌱</div><div class="step-t">Sourcing</div><p class="step-d">From farmer groups and rural aggregation centres across Uganda, Tanzania, and Kenya.</p></div>
+      <div class="step reveal"><div class="step-num">02</div><div class="step-ico">⚖️</div><div class="step-t">Handling</div><p class="step-d">Cleaning, grading, quality testing to WFP, UNHCR, and institutional standards.</p></div>
+      <div class="step reveal"><div class="step-num">03</div><div class="step-ico">🏗️</div><div class="step-t">Storage</div><p class="step-d">Licensed warehousing in strategic locations for buffer and humanitarian stockpiles.</p></div>
+      <div class="step reveal"><div class="step-num">04</div><div class="step-ico">🛣️</div><div class="step-t">Transport</div><p class="step-d">Cross-border delivery via heavy-duty fleet on optimised regional corridors.</p></div>
+      <div class="step reveal"><div class="step-num">05</div><div class="step-ico">📲</div><div class="step-t">Tracking</div><p class="step-d">Digital visibility at every stage — real-time cargo monitoring via Afritrack.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="impact-inner">
+  <div class="imp reveal"><div class="imp-n"><span class="count" data-target="16">0</span><span>+</span></div><div class="imp-l">Years of Operations</div></div>
+  <div class="imp reveal"><div class="imp-n"><span class="count" data-target="6">0</span></div><div class="imp-l">Countries Active</div></div>
+  <div class="imp reveal"><div class="imp-n"><span class="count" data-target="9">0</span></div><div class="imp-l">Subsidiaries</div></div>
+  <div class="imp reveal"><div class="imp-n"><span class="count" data-target="5">0</span></div><div class="imp-l">Active Corridors</div></div>
+</div>
+
+<section class="ops" id="ops">
+  <div class="wrap">
+    <div class="ops-grid">
+      <div class="reveal">
+        <div class="sec-tag">Operations</div>
+        <h2 class="sec-h" style="font-size:clamp(2.4rem,3.5vw,4rem);margin-bottom:20px">Active Infrastructure Across the Region</h2>
+        <p class="ops-lead">Heavy-duty trucks, licensed warehouses, and rural aggregation centres spanning six countries — monitored digitally, every kilometre.</p>
+        <div class="infra-row">
+          <div class="infra">🚛 Heavy-Duty Fleet</div>
+          <div class="infra">📡 Digital Tracking</div>
+          <div class="infra">🏭 Licensed Warehouses</div>
+          <div class="infra">🌾 Aggregation Centres</div>
+        </div>
+        <table class="routes">
+          <thead><tr><th>Route</th><th>Border Crossings</th></tr></thead>
+          <tbody>
+            <tr><td>Uganda → South Sudan</td><td>Nimule, Elegu</td></tr>
+            <tr><td>Uganda → DRC</td><td>Mpondwe, Goli</td></tr>
+            <tr><td>Uganda → Kenya</td><td>Busia, Malaba</td></tr>
+            <tr><td>Kenya → Tanzania</td><td>Namanga, Holili</td></tr>
+            <tr><td>Tanzania → Rwanda</td><td>Rusumo, Kobero</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="reveal">
+        <img src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=800&q=80" alt="Logistics operations" class="ops-img"/>
+        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800&q=80" alt="Agricultural fields" class="ops-img2"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="markets" id="markets">
+  <div class="wrap">
+    <div class="markets-head reveal">
+      <div>
+        <div class="sec-tag">Markets</div>
+        <h2 class="sec-h" style="font-size:clamp(2.8rem,4vw,4.8rem)">Food Where It's Needed Most</h2>
+      </div>
+      <div><p>We serve humanitarian agencies, government procurement entities, and commercial buyers — delivering food security at scale, on time, in the most logistically complex environments.</p></div>
+    </div>
+    <div class="markets-body reveal">
+      <div class="mkt"><div class="mkt-tag">Humanitarian</div><h3>UN Agencies &amp; NGOs</h3><p>World Food Programme · UNHCR · National disaster preparedness agencies across East &amp; Central Africa.</p></div>
+      <div class="mkt"><div class="mkt-tag">Government</div><h3>State Procurement</h3><p>Uganda Office of the Prime Minister · Kenya NCPB · Tanzania Ministry of Agriculture.</p></div>
+      <div class="mkt"><div class="mkt-tag">Commercial</div><h3>Private Sector</h3><p>Regional millers · Grain wholesalers · School feeding programmes across the region.</p></div>
+      <div class="mkt"><div class="mkt-tag">Sourcing Origins</div><h3>Production Zones</h3><p>Eastern &amp; Northern Uganda (Lira region) · Southern Highlands &amp; Arusha · Western Kenya &amp; Rift Valley.</p></div>
+    </div>
+    <div class="commodities reveal">
+      <span class="comm">🌽 Maize – Food Grade</span>
+      <span class="comm">🌾 White Sorghum</span>
+      <span class="comm">🫘 Pulses – Beans</span>
+      <span class="comm">🫘 Cowpeas</span>
+      <span class="comm">🟢 Green Grams</span>
+    </div>
+  </div>
+</section>
+
+<section class="subs" id="structure">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="sec-tag">Our Group</div>
+      <h2 class="sec-h" style="font-size:clamp(2.4rem,3.5vw,4rem)">Nine Specialised Subsidiaries</h2>
+    </div>
+    <div class="subs-grid">
+      <div class="sub reveal"><div class="sub-ctry">Kenya</div><h4>Nel Lines Logistics Ltd</h4><p>Cross-border transport solutions</p></div>
+      <div class="sub reveal"><div class="sub-ctry">Uganda</div><h4>Nel Lines Agro Seeds Ltd</h4><p>Certified seed supply</p></div>
+      <div class="sub reveal"><div class="sub-ctry">Tanzania</div><h4>Bestagro Seeds Ltd</h4><p>Seed distribution network</p></div>
+      <div class="sub reveal"><div class="sub-ctry">Tanzania</div><h4>Grow More Food Ltd</h4><p>Agricultural production</p></div>
+      <div class="sub reveal"><div class="sub-ctry">Tanzania</div><h4>Busy Bees Ltd</h4><p>Apiary &amp; agriculture</p></div>
+      <div class="sub reveal"><div class="sub-ctry">Uganda</div><h4>Nel Lines Farm Consults</h4><p>Advisory &amp; extension services</p></div>
+      <div class="sub reveal"><div class="sub-ctry">Uganda</div><h4>Nel Lines Microfinance</h4><p>Farmer financing solutions</p></div>
+      <div class="sub reveal"><div class="sub-ctry">Tanzania</div><h4>Kingdom Food Ltd</h4><p>Food processing operations</p></div>
+      <div class="sub reveal"><div class="sub-ctry">Tanzania</div><h4>Bayne Corporation Tanzania</h4><p>Regional investments</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="partners" id="partners">
+  <div class="wrap">
+    <div class="partners-grid">
+      <div class="reveal">
+        <div class="sec-tag">Partners</div>
+        <h2 class="sec-h" style="font-size:clamp(2.4rem,3.5vw,4rem);margin-bottom:20px">Trusted by Leading Institutions</h2>
+        <p class="partners-lead">We work alongside global humanitarian organisations, governments, commercial buyers, and farmer networks to build resilient food systems across the region.</p>
+        <div class="partner-boxes">
+          <div class="pb">WFP</div><div class="pb">UNHCR</div><div class="pb">Uganda OPM</div>
+          <div class="pb">Kenya NCPB</div><div class="pb">TZ Agriculture</div><div class="pb">Afritrack</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="quote-wrap">
+          <p class="q-text">"Nel Lines is a proven operator in East Africa's most challenging logistics environments. We move food where it is needed — on time, to standard, at scale."</p>
+          <div class="q-src">— Nel Lines · Est. 2008</div>
+        </div>
+        <div class="partner-cta">
+          <p>Contact our commercial team to discuss how Nel Lines can support your procurement or logistics needs across the region.</p>
+          <p style="font-size:.8rem;color:var(--MUTED);margin-bottom:12px">📧 <a href="mailto:partners@nellines.com" style="color:var(--G2);text-decoration:none">partners@nellines.com</a></p>
+          <a href="mailto:partners@nellines.com" class="btn-fill" style="font-size:.8rem;padding:10px 22px">Become a Partner →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sdg">
+  <div class="wrap">
+    <div class="sdg-inner reveal">
+      <div class="sdg-text">
+        <h3>Aligned with UN SDGs</h3>
+        <p>Every load we move supports Zero Hunger. Every local hire advances Decent Work. Our digital tracking contributes to innovation and climate action.</p>
+      </div>
+      <div class="sdg-pills">
+        <div class="sdg-pill"><div class="n">2</div><div class="l">Zero Hunger</div></div>
+        <div class="sdg-pill"><div class="n">8</div><div class="l">Decent Work</div></div>
+        <div class="sdg-pill"><div class="n">9</div><div class="l">Innovation</div></div>
+        <div class="sdg-pill"><div class="n">13</div><div class="l">Climate</div></div>
+        <div class="sdg-pill"><div class="n">17</div><div class="l">Partnerships</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="sec-tag">Contact</div>
+        <h2 class="sec-h" style="font-size:clamp(2.2rem,3.2vw,3.6rem);margin-bottom:32px">Get In Touch With Nel Lines</h2>
+        <div class="ci"><div class="ci-ico">📍</div><div><h5>Head Office</h5><p>Kampala, Uganda</p></div></div>
+        <div class="ci"><div class="ci-ico">✉️</div><div><h5>General &amp; Partnerships</h5><a href="mailto:nel.lines08@gmail.com">nel.lines08@gmail.com</a></div></div>
+        <div class="ci"><div class="ci-ico">📦</div><div><h5>Logistics</h5><a href="mailto:logistics@nellines.com">logistics@nellines.com</a></div></div>
+        <div class="ci"><div class="ci-ico">📞</div><div><h5>Phone</h5><a href="tel:+255755555989">+255 755 555 989</a></div></div>
+        <div class="ci"><div class="ci-ico">🕐</div><div><h5>Working Hours</h5><p>Mon–Fri: 8:00 AM – 6:00 PM (EAT)<br/>Saturday: 9:00 AM – 2:00 PM</p></div></div>
+      </div>
+      <div class="reveal">
+        <div class="cf">
+          <h3>Send a Message</h3>
+          <div class="fr">
+            <div class="fg"><label>Name</label><input type="text" placeholder="Your full name"/></div>
+            <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+          </div>
+          <div class="fr">
+            <div class="fg"><label>Phone</label><input type="tel" placeholder="+256 ..."/></div>
+            <div class="fg"><label>Subject</label><select><option>General Inquiry</option><option>Partnership</option><option>Logistics Quote</option><option>Warehousing</option></select></div>
+          </div>
+          <div class="fg"><label>Message</label><textarea placeholder="Tell us about your procurement or logistics needs..."></textarea></div>
+          <button class="fsub" onclick="alert('Thank you! We will be in touch within 24 hours.')">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="nl">
+  <div class="wrap reveal">
+    <h3>Stay Updated</h3>
+    <p>Subscribe for insights on regional food security and logistics across East &amp; Central Africa.</p>
+    <div class="nl-form">
+      <input type="email" placeholder="your@email.com"/>
+      <button onclick="alert('Thank you for subscribing!')">Subscribe</button>
+    </div>
+    <p style="font-size:.72rem;color:var(--MUTED);margin-top:10px">No spam. Unsubscribe anytime.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="fl">Nel Lines</div>
+        <p class="ft">Regional Agribusiness Logistics &amp; Commodity Handling Since 2008. Delivering food security at scale.</p>
+        <p style="font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#50b858">Uganda · Kenya · Tanzania · Rwanda · South Sudan · DRC</p>
+      </div>
+      <div>
+        <div class="fc-tag">Company</div>
+        <ul class="fc-links">
+          <li><a href="#about">Who We Are</a></li><li><a href="#services">Our Services</a></li>
+          <li><a href="#ops">Operations</a></li><li><a href="#markets">Markets</a></li>
+          <li><a href="#partners">Partners</a></li><li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fc-tag">Subsidiaries</div>
+        <ul class="fc-links">
+          <li><a href="#">Nel Lines Logistics (KE)</a></li>
+          <li><a href="#">Nel Lines Agro Seeds (UG)</a></li>
+          <li><a href="#">Bestagro Seeds (TZ)</a></li>
+          <li><a href="#">Grow More Food (TZ)</a></li>
+          <li><a href="#">Busy Bees Ltd (TZ)</a></li>
+          <li><a href="#">Nel Lines Farm Consults (UG)</a></li>
+          <li><a href="#">Nel Lines Microfinance (UG)</a></li>
+          <li><a href="#">Kingdom Food (TZ)</a></li>
+          <li><a href="#">Bayne Corporation (TZ)</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fc-tag">Contact</div>
+        <ul class="fc-links">
+          <li><a href="mailto:nel.lines08@gmail.com">nel.lines08@gmail.com</a></li>
+          <li><a href="mailto:logistics@nellines.com">logistics@nellines.com</a></li>
+          <li><a href="mailto:partners@nellines.com">partners@nellines.com</a></li>
+          <li><a href="tel:+255755555989">+255 755 555 989</a></li>
+          <li style="color:rgba(255,255,255,.3);font-size:.82rem;margin-top:8px">Kampala, Uganda</li>
+          <li style="color:rgba(255,255,255,.3);font-size:.75rem;margin-top:4px">Mon–Fri: 8AM–6PM · Sat: 9AM–2PM (EAT)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fb">
+      <span>© 2025 Nel Lines. All rights reserved. Headquarters: Kampala, Uganda.</span>
+      <span>Built for East &amp; Central Africa's food supply chains.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const revs = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),(i%4)*70);ro.unobserve(e.target);}
+  });
+},{threshold:.1});
+revs.forEach(el=>ro.observe(el));
+
+function animCount(el){
+  const target=+el.dataset.target, dur=1400, step=target/(dur/16);
+  let cur=0;
+  const t=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=Math.floor(cur);if(cur>=target){el.textContent=target;clearInterval(t);}},16);
+}
+const co=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){animCount(e.target);co.unobserve(e.target);}});
+},{threshold:.3});
+document.querySelectorAll('.count').forEach(el=>co.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>
